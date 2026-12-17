@@ -5,10 +5,12 @@
 ## 订阅地址
 
 ```
-https://raw.githubusercontent.com/louis8080/qq-nba-rss/main/nba.xml
+https://raw.githubusercontent.com/louis8080/-qq-nba-rss/main/nba.xml
 ```
 
 直接把上面的地址粘贴到任意 RSS 阅读器（Feedly、Inoreader、NetNewsWire、Reeder 等）即可订阅，无需登录。
+
+> 仓库名以连字符开头（`-qq-nba-rss`），订阅地址里的 `-` 不能省。
 
 ## 内容说明
 
@@ -19,7 +21,7 @@ https://raw.githubusercontent.com/louis8080/qq-nba-rss/main/nba.xml
 
 ## 自动更新
 
-`.github/workflows/update-nba-rss.yml` 在每周一小时的 **第 15 分钟**运行（cron `15 * * * *`）：
+`.github/workflows/update-nba-rss.yml` 在每小时的 **第 15 分钟**运行（cron `15 * * * *`）：
 
 1. 运行 `fetch_nba_rss.py` 生成新的 `nba.xml`
 2. 若内容有变化则自动提交并推送回 `main` 分支
