@@ -4,8 +4,13 @@
 
 ## 订阅地址
 
+- 腾讯新闻 NBA：
 ```
 https://raw.githubusercontent.com/louis8080/-qq-nba-rss/main/nba.xml
+```
+- 新浪体育 NBA：
+```
+https://raw.githubusercontent.com/louis8080/-qq-nba-rss/main/sina_nba.xml
 ```
 
 直接把上面的地址粘贴到任意 RSS 阅读器（Feedly、Inoreader、NetNewsWire、Reeder 等）即可订阅，无需登录。
@@ -44,5 +49,7 @@ MAX_PAGES=10 OUT_PATH=out.xml python3 fetch_nba_rss.py   # 可选参数
 | 文件 | 作用 |
 | --- | --- |
 | `fetch_nba_rss.py` | 抓取腾讯新闻 NBA 频道并生成 RSS |
-| `nba.xml` | 生成的 RSS 文件（订阅这个） |
+| `nba.xml` | 腾讯新闻 NBA RSS 文件（订阅这个） |
+| `fetch_sina_nba_rss.py` | 抓取新浪体育 NBA 频道并生成 RSS |
+| `sina_nba.xml` | 新浪体育 NBA RSS 文件（订阅这个） |
 | `.github/workflows/update-nba-rss.yml` | GitHub Actions 定时更新任务 |
