@@ -1,4 +1,4 @@
-name: Update Tencent NBA RSS
+name: Update Tencent and Sina NBA RSS
 
 on:
   schedule:
@@ -16,16 +16,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Fetch NBA news and generate nba.xml
+      - name: Fetch Tencent NBA news and generate nba.xml
         run: python3 fetch_nba_rss.py
+      - name: Fetch Sina NBA news and generate sina_nba.xml
+        run: python3 fetch_sina_nba_rss.py
       - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add nba.xml
+          git add nba.xml sina_nba.xml
           if git diff --staged --quiet; then
-            echo "No changes to nba.xml"
+            echo "No changes"
           else
-            git commit -m "chore: update nba.xml"
+            git commit -m "chore: update nba rss feeds"
             git push
           fi
